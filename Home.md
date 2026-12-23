@@ -1,8 +1,10 @@
+> **This wiki is a viewing mirror.** The source of truth (SSOT) is the documentation committed in the repository: [README.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/README.md), [README_ko.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/README_ko.md) and the English/Korean document pairs under [`docs/`](https://github.com/hanjoongcho/watchface-octocat/tree/main/docs). When this page and a repository document disagree, the repository document wins.
+
 **English** | [한국어](Home-ko)
 
 # Octocat Watch Face Wiki
 
-Three watch faces for the **Galaxy Watch 7** in one APK — **Octocat Dark**, **GitHub Dev**, and **GitHub Dev Mono** — and a **Style** row in **Customize (꾸미기)** to switch between them. All three are built with the **Watch Face Format (WFF) v2**, so the watch itself draws them: the APK holds XML, three mark images, nine icons, a picker preview and one font — no executable code at all.
+Three watch faces for the **Galaxy Watch 7** in one APK — **Octocat Dark**, **GitHub Dev** and **GitHub Dev Mono** — picked on the watch in **Customize (꾸미기)**. All three are built with the **Watch Face Format (WFF) v2** for **Wear OS 5+**, so the APK holds only XML, three mark images, nine icons, a picker preview and one font — no executable code at all.
 
 | Item | Value |
 | --- | --- |
@@ -16,39 +18,39 @@ Three watch faces for the **Galaxy Watch 7** in one APK — **Octocat Dark**, **
 
 ## The three styles
 
-- **Octocat Dark** — the GitHub mark turned inside out: a 450 × 450 field of pure `#000000`, the Octocat silhouette filled with `#0D1117` and traced with a 2.5 px silver hairline. The clock sits in the cat's head, the battery between its ears, the weather on its neck; the Copilot mark with the unread notification count is at 9 o'clock, and the heart rate (from 1 o'clock) and the steps (from 6 o'clock) are symmetric about 3 o'clock. On an OLED the black field switches off completely.
-- **GitHub Dev** — a developer dashboard: the coding Octocat on his laptop with the year's contribution graph behind him, and over it a terminal-flavoured read-out — date, a clock with a sage colon, a battery token, a large weather block, steps and heart rate, five lines of Kotlin, the unread notification count and `~ $ git commit`. Muted to GitHub sage and `#DCE3EC` so an AMOLED reads instead of glaring.
-- **GitHub Dev Mono** — the same dashboard with every trace of hue taken out: the artwork ships as a monochrome copy, the two icons that carried colour have their own silver drawings, and the read-out keeps only a five-step silver ramp (`#DCE3EC`, `#C8D3E0`, `#8A96A6`, `#6E7B8B`, `#55606C`). Every box is GitHub Dev's own.
+- **Octocat Dark** — the GitHub mark turned inside out on a pure-black OLED field: the clock in the cat's head, the charge between its ears, the weather on its neck, the Copilot mark with the unread notification count at 9 o'clock, and the heart rate and steps symmetric about 3 o'clock. The hairline outline stays softly visible in ambient.
+- **GitHub Dev** — a developer dashboard: the coding Octocat on his laptop with the year's contribution graph behind him, overlaid with date, a clock with a sage colon, battery, live weather with today's high and low, steps and heart rate, a Kotlin snippet, the unread notification count and `~ $ git commit`.
+- **GitHub Dev Mono** — the same dashboard with every trace of hue removed: monochrome artwork, silver icons and a five-step silver ramp in exactly GitHub Dev's boxes.
 
-## What it shows live
+## Always-on display
 
-- **Date and clock** — the time follows the watch (24-hour, zero-padded) and the date reads `12.17 (THU)` in the watch's own language (a Korean locale falls back to the watch's font for the weekday).
-- **Weather** — live from `[WEATHER.*]`: an icon, the temperature with its unit, and on the dashboards the condition name and today's high / low (`WEATHER.DAYS.0.*`). When the phone has no weather to give, a quiet placeholder (`--` / `No weather`) is drawn instead.
-- **Battery** — a live vector gauge (`PartDraw` + `[BATTERY_PERCENT]`) with the percentage beside it. On Octocat Dark and GitHub Dev the bar and the figure read in three inks: green `#5EC27E` above 50 %, amber `#E5B85C` from 21 to 50 %, soft red `#E57373` at 20 % or less. GitHub Dev Mono keeps its single silver gauge.
-- **Heart rate and steps** — `[HEART_RATE]` and `[STEP_COUNT]` (with thousands separators, `4,662`), with pulsing hearts and rocking footsteps on wall-clock time.
-- **Notifications** — `[UNREAD_NOTIFICATION_COUNT]`; on Octocat Dark the count sits in a speech bubble over the Copilot mark, drawn only while it is above zero.
-- **Ambient (AOD)** — the artwork dims and the read-out leaves; only a dim clock and date stay, so an always-on OLED does not burn the dashboard into itself.
+When the wrist is down, the watch drops to its ambient layer: every live reading leaves the face, the artwork dims, and only the clock and the date stay in a dim grey. The three AOD previews are in [docs/preview-aod-dark.png](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/preview-aod-dark.png), [docs/preview-aod-dev.png](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/preview-aod-dev.png) and [docs/preview-aod-dev-mono.png](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/preview-aod-dev-mono.png).
 
-## Wiki contents
+## Download and install (summary)
 
-| Page | What it covers |
+- The latest APK is `watchface-octocat-0.2.12.apk` on [GitHub Releases](https://github.com/hanjoongcho/watchface-octocat/releases/latest); the first official release is [v0.2.5](https://github.com/hanjoongcho/watchface-octocat/releases/tag/v0.2.5).
+- Enable **Wireless debugging** on the watch, then on a PC on the same Wi-Fi: `adb pair`, `adb connect`, `adb install -r watchface-octocat-0.2.12.apk`. The full steps are in the [Watch Installation](Watch-Installation) mirror.
+- On the watch: long-press the current watch face → swipe to the end → **Add watch face** → **Octocat**, then **Customize → Style** to choose Octocat Dark, GitHub Dev or GitHub Dev Mono.
+- Build from source: `./gradlew assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Source documents (SSOT in the repository)
+
+| Repository document | What it covers |
 | --- | --- |
-| [Styles & Specs](Styles-and-Specs) | Everything on the wrist in all three styles: element tables with px sizes and hex inks, 450 × 450 canvas coordinates, ring arcs, palettes, the mark and icon pipeline, AOD, and how 0.2.5 – 0.2.12 tuned the layout |
-| [Architecture & Build](Architecture-and-Build) | WFF v2 XML structure and the style switch, format constraints, `tools/gen_assets.py`, `tools/check_watchface.py`, the official XSD, local builds and the GitHub Actions release workflow |
-| [Watch Installation](Watch-Installation) | Wireless ADB pairing and install on the watch, adding the face and switching styles, phone-only options, updating and building from source |
-| [Release History](Release-History) | `0.1.0` → `0.2.12` version by version: date, versionCode, commit and highlights, plus the GitHub Release assets |
+| [README.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/README.md) · [README_ko.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/README_ko.md) | Overview, previews, download, install summary, credits |
+| [docs/styles-and-specs.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/styles-and-specs.en.md) · [docs/styles-and-specs.ko.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/styles-and-specs.ko.md) | Element tables, 450 × 450 coordinates, ring arcs, inks, artwork pipeline, AOD, 0.2.5 – 0.2.12 layout tuning |
+| [docs/architecture-and-build.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/architecture-and-build.en.md) · [docs/architecture-and-build.ko.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/architecture-and-build.ko.md) | WFF v2 XML structure and style switch, tools, local build, GitHub Actions release workflow |
+| [docs/watch-installation.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/watch-installation.en.md) · [docs/watch-installation.ko.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/watch-installation.ko.md) | Wireless ADB install, phone-only options, updates, building from source |
+| [docs/release-history.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/release-history.en.md) · [docs/release-history.ko.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/release-history.ko.md) | Version-by-version history, release assets and publishing steps |
 
-## Download and install
+## Wiki pages (mirrors)
 
-- The latest APK is `watchface-octocat-0.2.12.apk` on [GitHub Releases](https://github.com/hanjoongcho/watchface-octocat/releases/latest). The first official release is [v0.2.5](https://github.com/hanjoongcho/watchface-octocat/releases/tag/v0.2.5).
-- Releases ship as SemVer `v*` tags; pushing a tag makes GitHub Actions build a signed release APK and attach it to the GitHub Release. A release can also be dispatched by hand from **Actions → Release APK → Run workflow**.
-- Installing needs a PC with `adb` on the same Wi-Fi as the watch: enable **Wireless debugging** on the watch, `adb pair`, `adb connect`, then `adb install -r watchface-octocat-0.2.12.apk`. Full steps are in [Watch Installation](Watch-Installation).
-- After installing, long-press the current watch face → swipe to the end → **Add watch face** → **Octocat**, then **Customize → Style** to choose Octocat Dark, GitHub Dev or GitHub Dev Mono.
-- To build yourself: `./gradlew assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Basis of this wiki
-
-Every number, coordinate, colour and date here was checked against the actual code of `hanjoongcho/watchface-octocat` `origin/main` (commit `888ec88`, versionName `0.2.12` / versionCode `16`) and the GitHub release data as of 2026-12-19. Where code and wiki disagree, the code wins.
+| Page | Canonical document |
+| --- | --- |
+| [Styles & Specs](Styles-and-Specs) | [docs/styles-and-specs.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/styles-and-specs.en.md) |
+| [Architecture & Build](Architecture-and-Build) | [docs/architecture-and-build.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/architecture-and-build.en.md) |
+| [Watch Installation](Watch-Installation) | [docs/watch-installation.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/watch-installation.en.md) |
+| [Release History](Release-History) | [docs/release-history.en.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/docs/release-history.en.md) |
 
 - Repository: <https://github.com/hanjoongcho/watchface-octocat>
 - Issues: <https://github.com/hanjoongcho/watchface-octocat/issues>

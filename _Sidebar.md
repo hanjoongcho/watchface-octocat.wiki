@@ -13,3 +13,7 @@
     * [아키텍처 및 빌드](아키텍처-및-빌드)
     * [워치 설치 가이드](워치-설치-가이드)
     * [릴리스 히스토리](릴리스-히스토리)
+
+---
+
+**Source of truth (SSOT):** [README.md](https://github.com/hanjoongcho/watchface-octocat/blob/main/README.md) · [docs/](https://github.com/hanjoongcho/watchface-octocat/tree/main/docs)
